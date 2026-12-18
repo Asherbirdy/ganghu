@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { ENVIRONMENT } from '../../core/tokens/environment';
+import { ENVIRONMENT } from '@/app/core/tokens/environment';
 
 @Component({
   selector: 'app-home',

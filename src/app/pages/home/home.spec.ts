@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { ENVIRONMENT } from '../../core/tokens/environment';
+import { ENVIRONMENT } from '@/app/core/tokens/environment';
 import { Home } from './home';
 
 describe('Home', () => {

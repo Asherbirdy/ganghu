@@ -31,7 +31,7 @@ cp .env.example .env.production
 
 ```ts
 import { inject } from '@angular/core';
-import { ENVIRONMENT } from './core/tokens/environment';
+import { ENVIRONMENT } from '@/app/core/tokens/environment';
 
 private readonly env = inject(ENVIRONMENT);
 // this.env.NG_APP_ENV
