@@ -19,12 +19,10 @@ export const DEFAULT_HTTP_PROFILE: HttpClientProfile = {
   abortRepetitiveRequest: true,
 };
 
-/** Google Sheet / Apps Script 預設設定（useGoogleSheetRequest） */
+/** Google Sheet / Apps Script 預設設定（useGoogleSheetRequest，僅 GET） */
 export const GOOGLE_SHEET_HTTP_PROFILE: HttpClientProfile = {
   baseUrlEnvKey: 'NG_APP_GOOGLE_SHEET_API_URL',
-  headers: {
-    'Content-Type': 'text/plain;charset=utf-8',
-  },
+  headers: {},
   timeout: 15000,
   abortRepetitiveRequest: true,
 };
