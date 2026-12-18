@@ -3,10 +3,12 @@
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
-    "dev": "ng serve",
-    "build": "ng build",
-    "watch": "ng build --watch --configuration development",
-    "test": "ng test",
+    "env:dev": "node scripts/generate-env.mjs development",
+    "env:prod": "node scripts/generate-env.mjs production",
+    "dev": "node scripts/generate-env.mjs development && ng serve",
+    "build": "node scripts/generate-env.mjs production && ng build",
+    "watch": "node scripts/generate-env.mjs development && ng build --watch --configuration development",
+    "test": "node scripts/generate-env.mjs development && ng test",
     "lint": "ng lint",
     "lint:fix": "ng lint --fix"
   },
