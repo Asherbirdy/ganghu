@@ -1,57 +1,59 @@
-<main class="flex min-h-screen items-center justify-center bg-amber-50/40 p-6">
-  <div class="w-full max-w-lg">
-    <mat-card class="p-2">
-      <mat-card-header>
-        <mat-card-title>首頁</mat-card-title>
-        <mat-card-subtitle>Angular Material 溫馨淺色主題預覽</mat-card-subtitle>
-      </mat-card-header>
-      <mat-card-content class="mt-4 flex flex-col gap-5">
-        <div class="flex items-center justify-between rounded-xl bg-stone-100 px-4 py-3">
-          <span class="text-sm text-stone-600">目前環境</span>
-          <span class="rounded-full bg-amber-700 px-3 py-0.5 text-sm font-semibold tracking-wider text-white">
-            {{ env.NG_APP_ENV }}
-          </span>
+<main class="flex min-h-screen items-center justify-center bg-base-200 p-6">
+  <div class="card w-full max-w-lg border border-base-300 bg-base-100 shadow-sm">
+    <div class="card-body gap-5">
+      <div>
+        <h1 class="card-title text-2xl">首頁</h1>
+        <p class="mt-1 text-sm text-base-content/70">daisyUI v5 溫馨淺色主題預覽（caramellatte）</p>
+      </div>
+
+      <div class="flex items-center justify-between rounded-box bg-base-200 px-4 py-3">
+        <span class="text-sm text-base-content/70">目前環境</span>
+        <span class="badge font-semibold tracking-wider badge-primary">
+          {{ env.NG_APP_ENV }}
+        </span>
+      </div>
+
+      <fieldset class="fieldset">
+        <legend class="fieldset-legend text-sm">輸入框（Input）</legend>
+        <input
+          class="input w-full"
+          placeholder="請輸入文字測試..."
+          type="text"
+          [(ngModel)]="keyword"
+        />
+      </fieldset>
+
+      <div class="card-actions flex-wrap gap-3">
+        <button
+          class="btn btn-primary"
+          type="button"
+          (click)="onSubmit()"
+        >
+          送出
+        </button>
+        <button
+          class="btn btn-outline"
+          type="button"
+          (click)="onReset()"
+        >
+          重設
+        </button>
+        <button
+          class="btn btn-ghost"
+          type="button"
+        >
+          資訊
+        </button>
+      </div>
+
+      @if (submittedText()) {
+        <div
+          class="alert alert-soft text-sm alert-success"
+          role="status"
+        >
+          <span>你輸入了：{{ submittedText() }}</span>
         </div>
-        <mat-form-field class="w-full">
-          <mat-label>輸入框（MatInput）</mat-label>
-          <input
-            matInput
-            placeholder="請輸入文字測試..."
-            type="text"
-            [(ngModel)]="keyword"
-          />
-        </mat-form-field>
-        <div class="flex flex-wrap items-center gap-3">
-          <button
-            matButton="filled"
-            type="button"
-            (click)="onSubmit()"
-          >
-            <mat-icon>check</mat-icon>
-            送出
-          </button>
-          <button
-            matButton="outlined"
-            type="button"
-            (click)="onReset()"
-          >
-            <mat-icon>refresh</mat-icon>
-            重設
-          </button>
-          <button
-            matButton
-            type="button"
-          >
-            <mat-icon>info</mat-icon>
-            資訊
-          </button>
-        </div>
-        @if (submittedText()) {
-        <p class="rounded-xl bg-amber-50 px-4 py-2 text-sm text-amber-800">
-          你輸入了：{{ submittedText() }}
-        </p>
-        }
-      </mat-card-content>
-    </mat-card>
+      }
+    </div>
   </div>
 </main>
