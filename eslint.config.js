@@ -9,7 +9,7 @@ const betterTailwindcss = require('eslint-plugin-better-tailwindcss');
 
 module.exports = defineConfig([
   {
-    ignores: ['dist/**', '.angular/**', 'node_modules/**'],
+    ignores: ['dist/**', '.angular/**', 'node_modules/**', 'src/index.html'],
   },
 
   // TypeScript & Angular 程式碼 + 排版風格

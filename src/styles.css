@@ -1,3 +1,15 @@
-/* You can add global styles to this file, and also import other style files */
-
+/* Global styles */
 @import 'tailwindcss';
+@plugin 'daisyui' {
+  themes: caramellatte --default;
+}
+@plugin 'daisyui/theme' {
+  name: 'caramellatte';
+  default: true;
+  --color-primary: #b45309;
+  --color-primary-content: #ffffff;
+}
+
+:root {
+  color-scheme: light;
+}

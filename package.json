@@ -2,6 +2,7 @@
   "name": "ganghu",
   "version": "0.0.0",
   "scripts": {
+    "prepare": "node scripts/generate-env.mjs development",
     "ng": "ng",
     "env:dev": "node scripts/generate-env.mjs development",
     "env:prod": "node scripts/generate-env.mjs production",
@@ -34,6 +35,7 @@
     "@stylistic/eslint-plugin": "^6.1.0",
     "@tailwindcss/postcss": "^4.1.12",
     "angular-eslint": "22.8.0",
+    "daisyui": "^5.8.3",
     "eslint": "^10.14.0",
     "eslint-plugin-better-tailwindcss": "^4.12.0",
     "jsdom": "^31.0.0",
