@@ -21,7 +21,7 @@ cp .env.example .env.production
 **2. Render（onrender.com）雲端部署**
 
 不需要把 `.env.production` 推上 Git：
-1. 在 Render 專案後台 → **Environment** → **Environment Variables** 新增變數（例如 `NG_APP_API`、`NG_APP_API2`）。
+1. 在 Render 專案後台 → **Environment** → **Environment Variables** 新增變數（例如 `NG_APP_ENV=PROD`）。
 2. Build Command 設為 `pnpm install && pnpm build`（Publish Directory 設為 `dist/ganghu/browser`）。
 3. 雲端 build 時，`scripts/generate-env.mjs` 會自動從 `process.env` 讀取所有 `NG_APP_*` 並產生 `src/environments/environment.ts`。
 
@@ -34,7 +34,7 @@ import { inject } from '@angular/core';
 import { ENVIRONMENT } from './core/tokens/environment';
 
 private readonly env = inject(ENVIRONMENT);
-// this.env.NG_APP_API
+// this.env.NG_APP_ENV
 ```
 
 To start a local development server, run:

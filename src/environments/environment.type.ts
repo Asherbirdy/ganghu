@@ -1,6 +1,6 @@
+export type AppEnv = 'DEV' | 'PROD';
+
 export interface Environment {
-  production: boolean;
-  NG_APP_API?: string;
-  NG_APP_API2?: string;
-  [key: string]: string | boolean | undefined;
+  NG_APP_ENV: AppEnv;
+  [key: string]: string | undefined;
 }
