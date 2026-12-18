@@ -26,6 +26,40 @@ For a complete list of available schematics (such as `components`, `directives`,
 ng generate --help
 ```
 
+### 新增頁面
+
+依照專案架構規範（詳見 `docs/angular-workspace-structure.md`），頁面統一放置於 `src/app/pages/` 下，可使用 `ng generate component`（簡寫 `ng g c`）建立：
+
+**1. 新增單一頁面**
+
+```bash
+pnpm ng g c pages/dashboard
+```
+
+會自動在 `src/app/pages/dashboard/` 產生精簡命名檔案（`dashboard.ts`、`dashboard.html`、`dashboard.css`、`dashboard.spec.ts`）。
+
+**2. 新增模組內的子頁面（如 `list` / `create` / `edit` / `detail`）**
+
+```bash
+pnpm ng g c pages/announcements/list
+pnpm ng g c pages/announcements/create
+pnpm ng g c pages/announcements/edit
+pnpm ng g c pages/announcements/detail
+```
+
+**常用補充參數**
+
+- 不產生測試檔：加上 `--skip-tests`
+  ```bash
+  pnpm ng g c pages/dashboard --skip-tests
+  ```
+- 預覽將產生的檔案（不實際寫入）：加上 `--dry-run`（簡寫 `-d`）
+  ```bash
+  pnpm ng g c pages/dashboard -d
+  ```
+
+建立完成後，請至 `src/app/app.routes.ts` 掛上對應路由（建議使用 `loadComponent` 懶載入）；建立第一個頁面後可移除 `src/app/pages/.gitkeep`。
+
 ## Building
 
 To build the project run:
