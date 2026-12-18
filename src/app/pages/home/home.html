@@ -1,9 +1,45 @@
-<main class="flex min-h-screen flex-col items-center justify-center bg-slate-50 p-6">
-  <section class="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm">
-    <h1 class="text-2xl font-bold text-slate-900">首頁</h1>
-    <p class="mt-4 text-sm text-slate-500">目前環境</p>
-    <p class="mt-2 inline-block rounded-full bg-slate-900 px-4 py-1 text-lg font-semibold tracking-wider text-white">
-      {{ env.NG_APP_ENV }}
-    </p>
-  </section>
+<main class="flex min-h-screen items-center justify-center bg-amber-50/40 p-6">
+  <div class="w-full max-w-lg">
+    <mat-card class="p-2">
+      <mat-card-header>
+        <mat-card-title>首頁</mat-card-title>
+        <mat-card-subtitle>Angular Material 溫馨淺色主題預覽</mat-card-subtitle>
+      </mat-card-header>
+
+      <mat-card-content class="mt-4 flex flex-col gap-5">
+        <div class="flex items-center justify-between rounded-xl bg-stone-100 px-4 py-3">
+          <span class="text-sm text-stone-600">目前環境</span>
+          <span class="rounded-full bg-amber-700 px-3 py-0.5 text-sm font-semibold tracking-wider text-white">
+            {{ env.NG_APP_ENV }}
+          </span>
+        </div>
+
+        <mat-form-field class="w-full">
+          <mat-label>輸入框（MatInput）</mat-label>
+          <input matInput placeholder="請輸入文字測試..." type="text" [(ngModel)]="keyword" />
+        </mat-form-field>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button matButton="filled" type="button" (click)="onSubmit()">
+            <mat-icon>check</mat-icon>
+            送出
+          </button>
+          <button matButton="outlined" type="button" (click)="onReset()">
+            <mat-icon>refresh</mat-icon>
+            重設
+          </button>
+          <button matButton type="button">
+            <mat-icon>info</mat-icon>
+            資訊
+          </button>
+        </div>
+
+        @if (submittedText()) {
+          <p class="rounded-xl bg-amber-50 px-4 py-2 text-sm text-amber-800">
+            你輸入了：{{ submittedText() }}
+          </p>
+        }
+      </mat-card-content>
+    </mat-card>
+  </div>
 </main>

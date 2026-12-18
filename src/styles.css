@@ -1,3 +1,8 @@
-/* You can add global styles to this file, and also import other style files */
-
+/* Global styles */
+@import '@angular/material/prebuilt-themes/rose-red.css';
 @import 'tailwindcss';
+@import './styles/overrides/material-theme.css';
+
+:root {
+  color-scheme: light;
+}
