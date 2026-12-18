@@ -5,7 +5,6 @@
         <mat-card-title>首頁</mat-card-title>
         <mat-card-subtitle>Angular Material 溫馨淺色主題預覽</mat-card-subtitle>
       </mat-card-header>
-
       <mat-card-content class="mt-4 flex flex-col gap-5">
         <div class="flex items-center justify-between rounded-xl bg-stone-100 px-4 py-3">
           <span class="text-sm text-stone-600">目前環境</span>
@@ -13,31 +12,44 @@
             {{ env.NG_APP_ENV }}
           </span>
         </div>
-
         <mat-form-field class="w-full">
           <mat-label>輸入框（MatInput）</mat-label>
-          <input matInput placeholder="請輸入文字測試..." type="text" [(ngModel)]="keyword" />
+          <input
+            matInput
+            placeholder="請輸入文字測試..."
+            type="text"
+            [(ngModel)]="keyword"
+          />
         </mat-form-field>
-
         <div class="flex flex-wrap items-center gap-3">
-          <button matButton="filled" type="button" (click)="onSubmit()">
+          <button
+            matButton="filled"
+            type="button"
+            (click)="onSubmit()"
+          >
             <mat-icon>check</mat-icon>
             送出
           </button>
-          <button matButton="outlined" type="button" (click)="onReset()">
+          <button
+            matButton="outlined"
+            type="button"
+            (click)="onReset()"
+          >
             <mat-icon>refresh</mat-icon>
             重設
           </button>
-          <button matButton type="button">
+          <button
+            matButton
+            type="button"
+          >
             <mat-icon>info</mat-icon>
             資訊
           </button>
         </div>
-
         @if (submittedText()) {
-          <p class="rounded-xl bg-amber-50 px-4 py-2 text-sm text-amber-800">
-            你輸入了：{{ submittedText() }}
-          </p>
+        <p class="rounded-xl bg-amber-50 px-4 py-2 text-sm text-amber-800">
+          你輸入了：{{ submittedText() }}
+        </p>
         }
       </mat-card-content>
     </mat-card>
