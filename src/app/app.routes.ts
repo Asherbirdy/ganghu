@@ -13,11 +13,39 @@ export const routes: Routes = [
   {
     path: 'C',
     canActivate: [authGuard],
-    loadChildren: () => import('./pages/C/c.routes'),
+    loadComponent: () => import('@/app/layouts/main-layout/main-layout'),
+    children: [
+      {
+        path: 'list',
+        loadComponent: () => import('./pages/C/list/list'),
+      },
+      {
+        path: 'user',
+        loadComponent: () => import('./pages/C/user/user'),
+      },
+      {
+        path: '',
+        pathMatch: 'full',
+        redirectTo: 'list',
+      },
+    ],
   },
   {
     path: 'H28',
-    loadChildren: () => import('./pages/H28/h28.routes'),
+    children: [
+      {
+        path: '2/yearEndMeeting',
+        loadComponent: () => import('./pages/H28/2/year-end-meeting/year-end-meeting'),
+      },
+      {
+        path: '2/gangHuMeeting',
+        loadComponent: () => import('./pages/H28/2/gang-hu-meeting/gang-hu-meeting'),
+      },
+      {
+        path: '2/gangHuMeeting-info',
+        loadComponent: () => import('./pages/H28/2/gang-hu-meeting-info/gang-hu-meeting-info'),
+      },
+    ],
   },
   {
     path: '**',

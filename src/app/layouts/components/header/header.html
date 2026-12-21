@@ -1,0 +1,44 @@
+<header class="sticky top-0 z-30 border-b border-base-300 bg-base-100/95 backdrop-blur-sm">
+  <div class="navbar mx-auto max-w-5xl px-4">
+    <div class="navbar-start">
+      <a
+        class="text-lg font-bold text-base-content"
+        routerLink="/C/list"
+      >
+        港湖後台
+      </a>
+    </div>
+
+    <nav class="navbar-center flex items-center gap-1">
+      <a
+        class="btn btn-ghost btn-sm"
+        routerLink="/C/list"
+        routerLinkActive="btn-active text-primary"
+      >
+        清單
+      </a>
+      <a
+        class="btn btn-ghost btn-sm"
+        routerLink="/C/user"
+        routerLinkActive="btn-active text-primary"
+      >
+        會員資料
+      </a>
+    </nav>
+
+    <div class="navbar-end gap-2">
+      @if (authStore.role(); as role) {
+        <span class="badge hidden badge-soft badge-sm badge-primary sm:inline-flex">
+          {{ role }}
+        </span>
+      }
+      <button
+        class="btn btn-outline btn-sm"
+        type="button"
+        (click)="onLogout()"
+      >
+        登出
+      </button>
+    </div>
+  </div>
+</header>
