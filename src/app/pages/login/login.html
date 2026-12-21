@@ -1,0 +1,75 @@
+<main class="flex min-h-screen items-center justify-center bg-base-200 p-6">
+  <div class="card w-full max-w-md border border-base-300 bg-base-100 shadow-sm">
+    <div class="card-body gap-5">
+      <div class="text-center">
+        <h1 class="text-2xl font-bold text-base-content">會員登入</h1>
+        <p class="mt-1 text-sm text-base-content/70">請輸入您的電子郵件與密碼</p>
+      </div>
+
+      <form
+        class="flex flex-col gap-4"
+        [formGroup]="loginForm"
+        (ngSubmit)="onSubmit()"
+      >
+        <fieldset class="fieldset">
+          <legend class="fieldset-legend text-sm">電子郵件</legend>
+          <input
+            autocomplete="email"
+            class="input w-full"
+            formControlName="email"
+            placeholder="name@example.com"
+            type="email"
+          />
+          @if (loginForm.controls.email.touched && loginForm.controls.email.invalid) {
+            <p class="mt-1 text-xs text-error">請輸入有效的電子郵件格式</p>
+          }
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend class="fieldset-legend text-sm">密碼</legend>
+          <input
+            autocomplete="current-password"
+            class="input w-full"
+            formControlName="password"
+            placeholder="請輸入密碼"
+            type="password"
+          />
+          @if (loginForm.controls.password.touched && loginForm.controls.password.invalid) {
+            <p class="mt-1 text-xs text-error">請輸入密碼</p>
+          }
+        </fieldset>
+
+        @if (errorMessage()) {
+          <div
+            class="alert alert-soft text-sm alert-error"
+            role="alert"
+          >
+            <span>{{ errorMessage() }}</span>
+          </div>
+        }
+
+        @if (loginReq.data(); as user) {
+          <div
+            class="alert alert-soft text-sm alert-success"
+            role="status"
+          >
+            <span>登入成功！歡迎 {{ user.name }}（{{ user.role }}）</span>
+          </div>
+        }
+
+        <button
+          class="btn mt-2 w-full btn-primary"
+          type="submit"
+          [disabled]="loginReq.loading()"
+        >
+          @if (loginReq.loading()) {
+            <span class="loading loading-sm loading-spinner"></span>
+            登入中...
+          } @else {
+            登入
+          }
+        </button>
+      </form>
+    </div>
+  </div>
+</main>

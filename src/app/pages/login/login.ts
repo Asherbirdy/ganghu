@@ -1,0 +1,59 @@
+import { HttpErrorResponse } from '@angular/common/http';
+import { Component, inject, signal } from '@angular/core';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { useAuthApi } from '@/app/core/api';
+import { isRequestCancelledError, useAsyncState } from '@/app/core/helpers/use-async-state';
+import type { LoginPayload, LoginResponse } from '@/app/type/api/auth';
+
+@Component({
+  selector: 'app-login',
+  imports: [ReactiveFormsModule],
+  templateUrl: './login.html',
+  styleUrl: './login.css',
+})
+export class Login {
+  private readonly fb = inject(FormBuilder);
+  private readonly authApi = useAuthApi();
+
+  protected readonly errorMessage = signal('');
+
+  protected readonly loginForm = this.fb.nonNullable.group({
+    email: ['', [Validators.required, Validators.email]],
+    password: ['', [Validators.required]],
+  });
+
+  protected readonly loginReq = useAsyncState<LoginResponse, [LoginPayload]>(
+    (payload) => this.authApi.login(payload),
+    {
+      onSuccess: () => {
+        this.errorMessage.set('');
+      },
+      onError: (err) => {
+        if (err instanceof HttpErrorResponse) {
+          this.errorMessage.set(
+            err.status === 401 ? '帳號或密碼錯誤，請重新輸入。' : '登入失敗，請稍後再試。',
+          );
+          return;
+        }
+        this.errorMessage.set('登入失敗，請檢查網路連線後再試。');
+      },
+    },
+  );
+
+  protected async onSubmit(): Promise<void> {
+    if (this.loginForm.invalid) {
+      this.loginForm.markAllAsTouched();
+      return;
+    }
+
+    this.errorMessage.set('');
+
+    try {
+      await this.loginReq.run(this.loginForm.getRawValue());
+    } catch (err) {
+      if (isRequestCancelledError(err)) {
+        return;
+      }
+    }
+  }
+}
