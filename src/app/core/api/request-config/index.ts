@@ -1,4 +1,5 @@
 import { inject } from '@angular/core';
+import { authInterceptor } from '@/app/core/interceptors/auth-interceptor';
 import { googleSheetInterceptor } from '@/app/core/interceptors/google-sheet-interceptor';
 import { HttpService } from '@/app/core/services/http';
 import type { HttpClientProfile, HttpRequestClient } from '@/app/core/services/http';
@@ -6,16 +7,28 @@ import { ENVIRONMENT } from '@/app/core/tokens/environment';
 
 export type { HttpClientProfile };
 
-/** 主 API 請求實例（DEV 走本機 proxy /api，PROD 走正式網域） */
-export function useRequest(): HttpRequestClient {
+function getApiBaseUrl(): string {
   const env = inject(ENVIRONMENT);
-  const url = env.NG_APP_ENV === 'DEV' ? '/api' : '';
+  return env.NG_APP_ENV === 'DEV' ? '/api' : '';
+}
 
+/** 主 API 請求實例（不帶 Token，適合公開 API 與登入） */
+export function useRequest(): HttpRequestClient {
   return inject(HttpService).createClient({
-    url,
+    url: getApiBaseUrl(),
     timeout: 10000,
     abortRepetitiveRequest: true,
     interceptors: [],
+  });
+}
+
+/** 需驗證的 API 請求實例（自動從 AuthStore 帶入 Bearer accessToken） */
+export function useAuthRequest(): HttpRequestClient {
+  return inject(HttpService).createClient({
+    url: getApiBaseUrl(),
+    timeout: 10000,
+    abortRepetitiveRequest: true,
+    interceptors: [authInterceptor],
   });
 }
 
