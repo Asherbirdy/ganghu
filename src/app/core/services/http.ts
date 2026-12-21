@@ -11,7 +11,7 @@ import {
 } from '@/app/core/tokens/http';
 
 export interface HttpClientProfile {
-  /** API Base URL（例如 https://ganghu.onrender.com） */
+  /** API Base URL */
   url: string;
   /** 請求超時時間（毫秒） */
   timeout: number;

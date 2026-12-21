@@ -3,6 +3,7 @@ import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { useAuthApi } from '@/app/core/api';
 import { isRequestCancelledError, useAsyncState } from '@/app/core/helpers/use-async-state';
+import { AuthStore } from '@/app/core/services/store/auth-store';
 import type { LoginPayload, LoginResponse } from '@/app/type/api/auth';
 
 @Component({
@@ -14,6 +15,7 @@ import type { LoginPayload, LoginResponse } from '@/app/type/api/auth';
 export class Login {
   private readonly fb = inject(FormBuilder);
   private readonly authApi = useAuthApi();
+  private readonly authStore = inject(AuthStore);
 
   protected readonly errorMessage = signal('');
 
@@ -25,7 +27,11 @@ export class Login {
   protected readonly loginReq = useAsyncState<LoginResponse, [LoginPayload]>(
     (payload) => this.authApi.login(payload),
     {
-      onSuccess: () => {
+      onSuccess: (res) => {
+        this.authStore.setAuth({
+          accessToken: res.accessToken,
+          role: res.role,
+        });
         this.errorMessage.set('');
       },
       onError: (err) => {
