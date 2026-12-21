@@ -23,7 +23,7 @@ module.exports = defineConfig([
       stylistic.configs.customize({
         indent: 2,
         quotes: 'single',
-        semi: true,
+        semi: false,
         commaDangle: 'always-multiline',
         braceStyle: '1tbs',
         arrowParens: true,

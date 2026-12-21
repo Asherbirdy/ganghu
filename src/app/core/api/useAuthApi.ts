@@ -1,13 +1,18 @@
-import type { Observable } from 'rxjs';
-import { useRequest } from '@/app/core/api/request-config';
-import type { LoginPayload, LoginResponse } from '@/app/type/api/auth';
+import type { Observable } from 'rxjs'
+import { useRequest } from '@/app/core/api/request-config'
+import type { LoginPayload, LoginResponse, RefreshTokenResponse } from '@/app/type/api/auth'
 
 export function useAuthApi() {
-  const request = useRequest();
+  const request = useRequest()
 
   return {
     login(payload: LoginPayload): Observable<LoginResponse> {
-      return request.post<LoginResponse>('/auth/login', payload);
+      return request.post<LoginResponse>('/auth/login', payload)
     },
-  };
+    refreshToken(): Observable<RefreshTokenResponse> {
+      return request.get<RefreshTokenResponse>('/auth/refreshToken', {
+        skipErrorHandle: true,
+      })
+    },
+  }
 }
