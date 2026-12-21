@@ -1,5 +1,5 @@
 import type { Observable } from 'rxjs'
-import { useAuthRequest } from '@/app/core/api/request-config'
+import { useAuthRequest } from '@/app/core/services/api/request-config'
 import type { CurrentUserResponse } from '@/app/type/api/user'
 
 export function useUserApi() {

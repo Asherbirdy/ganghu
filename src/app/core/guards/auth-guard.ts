@@ -2,7 +2,7 @@ import { inject } from '@angular/core'
 import type { CanActivateFn } from '@angular/router'
 import { Router } from '@angular/router'
 import { catchError, map, of } from 'rxjs'
-import { useAuthApi } from '@/app/core/api'
+import { useAuthApi } from '@/app/core/services/api'
 import { AuthStore } from '@/app/core/services/store/auth-store'
 
 /** 驗證是否已登入；若記憶體無 accessToken，會先用 Cookie refreshToken 靜默換簽，失敗才導轉至 /login */
