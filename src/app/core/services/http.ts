@@ -1,15 +1,25 @@
-import { HttpClient, HttpContext, HttpHeaders, HttpParams } from '@angular/common/http';
+import { HttpClient, HttpContext, HttpParams } from '@angular/common/http';
+import type { HttpHeaders, HttpInterceptorFn } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import type { Observable } from 'rxjs';
-import { DEFAULT_HTTP_PROFILE } from '@/app/core/config/http.config';
-import type { HttpClientProfile } from '@/app/core/config/http.config';
-import { ENVIRONMENT } from '@/app/core/tokens/environment';
 import {
   HTTP_ABORT_REPETITIVE,
   HTTP_BASE_URL,
+  HTTP_CUSTOM_INTERCEPTORS,
   HTTP_SKIP_ERROR_HANDLE,
   HTTP_TIMEOUT,
 } from '@/app/core/tokens/http';
+
+export interface HttpClientProfile {
+  /** API Base URL（例如 https://ganghu.onrender.com） */
+  url: string;
+  /** 請求超時時間（毫秒） */
+  timeout: number;
+  /** 是否自動取消重複的進行中請求 */
+  abortRepetitiveRequest: boolean;
+  /** 該請求實例專屬的攔截器清單 */
+  interceptors?: HttpInterceptorFn[];
+}
 
 export interface ApiResponse<T = unknown> {
   code: number;
@@ -23,6 +33,7 @@ export interface HttpRequestOptions {
   timeout?: number;
   abortRepetitiveRequest?: boolean;
   skipErrorHandle?: boolean;
+  interceptors?: HttpInterceptorFn[];
 }
 
 export interface HttpRequestClient {
@@ -38,10 +49,9 @@ export interface HttpRequestClient {
 })
 export class HttpService {
   private readonly http = inject(HttpClient);
-  private readonly env = inject(ENVIRONMENT);
 
-  /** 建立帶有獨立 baseUrl 與 headers 的請求實例 */
-  createClient(profile: HttpClientProfile = DEFAULT_HTTP_PROFILE): HttpRequestClient {
+  /** 建立帶有獨立 url 與 interceptors 的請求實例 */
+  createClient(profile: HttpClientProfile): HttpRequestClient {
     return {
       get: <T>(url: string, options?: HttpRequestOptions) =>
         this.http.get<T>(url, this.buildOptions(profile, options)),
@@ -57,58 +67,56 @@ export class HttpService {
   }
 
   get<T>(url: string, options?: HttpRequestOptions): Observable<T> {
-    return this.http.get<T>(url, this.buildOptions(DEFAULT_HTTP_PROFILE, options));
+    return this.http.get<T>(url, this.buildOptions(undefined, options));
   }
 
   post<T>(url: string, body?: unknown, options?: HttpRequestOptions): Observable<T> {
-    return this.http.post<T>(url, body ?? null, this.buildOptions(DEFAULT_HTTP_PROFILE, options));
+    return this.http.post<T>(url, body ?? null, this.buildOptions(undefined, options));
   }
 
   put<T>(url: string, body?: unknown, options?: HttpRequestOptions): Observable<T> {
-    return this.http.put<T>(url, body ?? null, this.buildOptions(DEFAULT_HTTP_PROFILE, options));
+    return this.http.put<T>(url, body ?? null, this.buildOptions(undefined, options));
   }
 
   patch<T>(url: string, body?: unknown, options?: HttpRequestOptions): Observable<T> {
-    return this.http.patch<T>(url, body ?? null, this.buildOptions(DEFAULT_HTTP_PROFILE, options));
+    return this.http.patch<T>(url, body ?? null, this.buildOptions(undefined, options));
   }
 
   delete<T>(url: string, options?: HttpRequestOptions): Observable<T> {
-    return this.http.delete<T>(url, this.buildOptions(DEFAULT_HTTP_PROFILE, options));
+    return this.http.delete<T>(url, this.buildOptions(undefined, options));
   }
 
-  private buildOptions(profile: HttpClientProfile, options?: HttpRequestOptions): {
+  private buildOptions(profile?: HttpClientProfile, options?: HttpRequestOptions): {
     params?: HttpParams;
-    headers: HttpHeaders;
+    headers?: HttpHeaders | Record<string, string | string[]>;
     context: HttpContext;
   } {
     const context = new HttpContext();
-    const profileBaseUrl = this.env[profile.baseUrlEnvKey];
 
-    if (profileBaseUrl) {
-      context.set(HTTP_BASE_URL, profileBaseUrl);
+    if (profile?.url) {
+      context.set(HTTP_BASE_URL, profile.url);
     }
-    context.set(HTTP_TIMEOUT, options?.timeout ?? profile.timeout);
-    context.set(
-      HTTP_ABORT_REPETITIVE,
-      options?.abortRepetitiveRequest ?? profile.abortRepetitiveRequest,
-    );
+
+    const timeoutMs = options?.timeout ?? profile?.timeout;
+    if (timeoutMs !== undefined) {
+      context.set(HTTP_TIMEOUT, timeoutMs);
+    }
+
+    const abortRepetitive = options?.abortRepetitiveRequest ?? profile?.abortRepetitiveRequest;
+    if (abortRepetitive !== undefined) {
+      context.set(HTTP_ABORT_REPETITIVE, abortRepetitive);
+    }
 
     if (options?.skipErrorHandle !== undefined) {
       context.set(HTTP_SKIP_ERROR_HANDLE, options.skipErrorHandle);
     }
 
-    let headers = new HttpHeaders(profile.headers);
-    if (options?.headers instanceof HttpHeaders) {
-      for (const key of options.headers.keys()) {
-        const values = options.headers.getAll(key);
-        if (values) {
-          headers = headers.set(key, values);
-        }
-      }
-    } else if (options?.headers) {
-      for (const [key, value] of Object.entries(options.headers)) {
-        headers = headers.set(key, value);
-      }
+    const customInterceptors = [
+      ...(profile?.interceptors ?? []),
+      ...(options?.interceptors ?? []),
+    ];
+    if (customInterceptors.length > 0) {
+      context.set(HTTP_CUSTOM_INTERCEPTORS, customInterceptors);
     }
 
     let params: HttpParams | undefined;
@@ -123,7 +131,7 @@ export class HttpService {
 
     return {
       params,
-      headers,
+      headers: options?.headers,
       context,
     };
   }

@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import type { Observable } from 'rxjs';
-import { useRequest } from '@/app/core/helpers/use-request';
+import { useRequest } from '@/app/core/api/request-config';
 
 export interface ExampleItem {
   id: string;

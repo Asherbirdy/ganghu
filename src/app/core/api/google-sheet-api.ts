@@ -1,6 +1,11 @@
 import { Injectable } from '@angular/core';
 import type { Observable } from 'rxjs';
-import { useGoogleSheetRequest } from '@/app/core/helpers/use-request';
+import { useGoogleSheetRequest } from '@/app/core/api/request-config';
+
+export interface SheetSubmitResponse {
+  status: string;
+  message?: string;
+}
 
 @Injectable({
   providedIn: 'root',
@@ -13,5 +18,10 @@ export class GoogleSheetApi {
     params?: Record<string, string | number | boolean | undefined>,
   ): Observable<T[]> {
     return this.sheetRequest.get<T[]>('', { params });
+  }
+
+  /** 送出表單資料寫入 Google Sheet */
+  submitForm(payload: Record<string, unknown>): Observable<SheetSubmitResponse> {
+    return this.sheetRequest.post<SheetSubmitResponse>('', JSON.stringify(payload));
   }
 }

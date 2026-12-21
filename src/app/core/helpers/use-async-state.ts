@@ -1,12 +1,6 @@
 import { DestroyRef, inject, signal } from '@angular/core';
 import type { Signal } from '@angular/core';
 import type { Observable, Subscription } from 'rxjs';
-import {
-  DEFAULT_HTTP_PROFILE,
-  GOOGLE_SHEET_HTTP_PROFILE,
-} from '@/app/core/config/http.config';
-import { HttpService } from '@/app/core/services/http';
-import type { HttpRequestClient } from '@/app/core/services/http';
 
 /** 請求被取消時拋出的錯誤（可用 isRequestCancelledError 判斷） */
 export class RequestCancelledError extends Error {
@@ -18,16 +12,6 @@ export class RequestCancelledError extends Error {
 
 export function isRequestCancelledError(err: unknown): err is RequestCancelledError {
   return err instanceof RequestCancelledError;
-}
-
-/** 主 API 請求實例（使用 NG_APP_API_URL 與預設 JSON Header） */
-export function useRequest(): HttpRequestClient {
-  return inject(HttpService).createClient(DEFAULT_HTTP_PROFILE);
-}
-
-/** Google Sheet / Apps Script 請求實例（使用 NG_APP_GOOGLE_SHEET_API_URL 與專屬 Header） */
-export function useGoogleSheetRequest(): HttpRequestClient {
-  return inject(HttpService).createClient(GOOGLE_SHEET_HTTP_PROFILE);
 }
 
 export interface UseAsyncStateOptions<T> {
