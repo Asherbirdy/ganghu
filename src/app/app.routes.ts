@@ -10,6 +10,10 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/login/login').then((m) => m.Login),
   },
   {
+    path: 'C/user',
+    loadComponent: () => import('./pages/C/user/user').then((m) => m.User),
+  },
+  {
     path: '**',
     redirectTo: '',
   },

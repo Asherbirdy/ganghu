@@ -1,6 +1,7 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { useAuthApi } from '@/app/core/api';
 import { isRequestCancelledError, useAsyncState } from '@/app/core/helpers/use-async-state';
 import { AuthStore } from '@/app/core/services/store/auth-store';
@@ -8,7 +9,7 @@ import type { LoginPayload, LoginResponse } from '@/app/type/api/auth';
 
 @Component({
   selector: 'app-login',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, RouterLink],
   templateUrl: './login.html',
   styleUrl: './login.css',
 })
