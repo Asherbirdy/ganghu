@@ -13,7 +13,7 @@ export const routes: Routes = [
   {
     path: 'C',
     canActivate: [authGuard],
-    loadComponent: () => import('@/app/layouts/main-layout/main-layout'),
+    loadComponent: () => import('@/app/shared/components/layout/main-layout/main-layout'),
     children: [
       {
         path: 'list',
