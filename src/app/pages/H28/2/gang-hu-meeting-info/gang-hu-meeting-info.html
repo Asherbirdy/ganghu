@@ -1,0 +1,35 @@
+<main class="min-h-screen bg-base-200 p-6">
+  <div class="mx-auto max-w-4xl">
+    <div class="card border border-base-300 bg-base-100 shadow-sm">
+      <div class="card-body gap-4">
+        <div class="flex items-center justify-between">
+          <h1 class="card-title text-xl">港湖相調聚會資料</h1>
+          <button
+            class="btn btn-outline btn-sm"
+            type="button"
+            [disabled]="meetingReq.loading()"
+            (click)="reload()"
+          >
+            重新整理
+          </button>
+        </div>
+
+        @if (meetingReq.loading()) {
+          <div class="flex items-center gap-3 py-6 text-base-content/70">
+            <span class="loading loading-md loading-spinner"></span>
+            <span>載入中...</span>
+          </div>
+        } @else if (meetingReq.error()) {
+          <div
+            class="alert alert-soft text-sm alert-error"
+            role="alert"
+          >
+            <span>取得資料失敗，請稍後再試。</span>
+          </div>
+        } @else {
+          <pre class="overflow-x-auto rounded-box bg-base-200 p-4 text-xs">{{ meetingReq.data() | json }}</pre>
+        }
+      </div>
+    </div>
+  </div>
+</main>

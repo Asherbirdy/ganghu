@@ -16,8 +16,8 @@ export const routes: Routes = [
     loadChildren: () => import('./pages/C/c.routes'),
   },
   {
-    path: 'H28/2/yearEndMeeting',
-    loadComponent: () => import('./pages/H28/2/year-end-meeting/year-end-meeting'),
+    path: 'H28',
+    loadChildren: () => import('./pages/H28/h28.routes'),
   },
   {
     path: '**',
