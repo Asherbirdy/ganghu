@@ -34,6 +34,6 @@ export default class User {
   })
 
   protected reload(): void {
-    void this.userReq.run().catch(() => undefined)
+    void this.userReq.run()
   }
 }

@@ -2,28 +2,16 @@ import { DestroyRef, inject, signal } from '@angular/core'
 import type { Signal } from '@angular/core'
 import type { Observable, Subscription } from 'rxjs'
 
-/** 請求被取消時拋出的錯誤（可用 isRequestCancelledError 判斷） */
-export class RequestCancelledError extends Error {
-  constructor(message = '請求已取消') {
-    super(message)
-    this.name = 'RequestCancelledError'
-  }
-}
-
-export function isRequestCancelledError(err: unknown): err is RequestCancelledError {
-  return err instanceof RequestCancelledError
-}
-
-export interface UseAsyncStateOptions<T> {
-  /** 是否在建立時立刻執行（僅適用於無參數請求，預設 false） */
-  immediate?: boolean
+export interface UseAsyncStateOptions<T, TArgs extends unknown[] = []> {
+  /** 是否在建立時立刻執行（僅允許無參數請求設定，預設 false） */
+  immediate?: TArgs extends [] ? boolean : never
   /** 初始資料值 */
   initialData?: T
   /** 成功回呼 */
   onSuccess?: (data: T) => void
   /** 失敗回呼 */
   onError?: (error: unknown) => void
-  /** 完成回呼（不論成功或失敗） */
+  /** 完成回呼（不論成功、失敗或取消） */
   onFinally?: () => void
 }
 
@@ -31,18 +19,19 @@ export interface UseAsyncStateReturn<T, TArgs extends unknown[] = []> {
   readonly data: Signal<T | undefined>
   readonly loading: Signal<boolean>
   readonly error: Signal<unknown>
-  run: (...args: TArgs) => Promise<T>
+  /** 執行請求；成功回傳資料，失敗或取消回傳 undefined（不拋例外，免 try/catch） */
+  run: (...args: TArgs) => Promise<T | undefined>
   cancel: () => void
   reset: () => void
 }
 
 /**
- * Signal 狀態管理工具（搭配 useRequest / useGoogleSheetRequest 使用）
- * 自動管理 loading / data / error 並在元件銷毀時取消未完成的訂閱。
+ * Signal 狀態管理工具（免 try/catch 版本）
+ * 自動管理 loading / data / error，並在元件銷毀時取消未完成的訂閱。
  */
 export function useAsyncState<T, TArgs extends unknown[] = []>(
   service: (...args: TArgs) => Observable<T>,
-  options: UseAsyncStateOptions<T> = {},
+  options: UseAsyncStateOptions<T, TArgs> = {},
 ): UseAsyncStateReturn<T, TArgs> {
   const destroyRef = inject(DestroyRef, { optional: true })
 
@@ -51,7 +40,7 @@ export function useAsyncState<T, TArgs extends unknown[] = []>(
   const error = signal<unknown>(null)
 
   let activeSub: Subscription | null = null
-  let activeCancelReject: (() => void) | null = null
+  let activeCancelResolve: (() => void) | null = null
 
   const cancel = (): void => {
     if (activeSub) {
@@ -59,10 +48,10 @@ export function useAsyncState<T, TArgs extends unknown[] = []>(
       activeSub = null
       loading.set(false)
     }
-    if (activeCancelReject) {
-      const rejectPending = activeCancelReject
-      activeCancelReject = null
-      rejectPending()
+    if (activeCancelResolve) {
+      const resolvePending = activeCancelResolve
+      activeCancelResolve = null
+      resolvePending()
     }
   }
 
@@ -72,52 +61,69 @@ export function useAsyncState<T, TArgs extends unknown[] = []>(
     error.set(null)
   }
 
-  const run = (...args: TArgs): Promise<T> => {
+  const run = (...args: TArgs): Promise<T | undefined> => {
     cancel()
     loading.set(true)
     error.set(null)
 
-    return new Promise<T>((resolve, reject) => {
+    return new Promise<T | undefined>((resolve) => {
       let settled = false
 
-      const rejectAsCancelled = (): void => {
+      const resolveAsCancelled = (): void => {
         if (!settled) {
           settled = true
-          reject(new RequestCancelledError())
+          resolve(undefined)
         }
       }
 
-      activeCancelReject = rejectAsCancelled
+      activeCancelResolve = resolveAsCancelled
 
-      activeSub = service(...args).subscribe({
+      let source$: Observable<T>
+      try {
+        source$ = service(...args)
+      } catch (err: unknown) {
+        settled = true
+        activeCancelResolve = null
+        error.set(err)
+        loading.set(false)
+        options.onError?.(err)
+        options.onFinally?.()
+        resolve(undefined)
+        return
+      }
+
+      const sub = source$.subscribe({
         next: (res) => {
           settled = true
-          activeCancelReject = null
+          activeCancelResolve = null
           data.set(res)
           options.onSuccess?.(res)
           resolve(res)
         },
         error: (err: unknown) => {
           settled = true
-          activeCancelReject = null
+          activeCancelResolve = null
           error.set(err)
           loading.set(false)
           activeSub = null
           options.onError?.(err)
           options.onFinally?.()
-          reject(err)
+          resolve(undefined)
         },
         complete: () => {
           loading.set(false)
           activeSub = null
-          activeCancelReject = null
+          activeCancelResolve = null
           if (!settled) {
-            // 例如被 abortRepetitiveInterceptor 的 takeUntil 取消（未發出 next 也未發出 error）
-            rejectAsCancelled()
+            resolveAsCancelled()
           }
           options.onFinally?.()
         },
       })
+
+      if (!sub.closed) {
+        activeSub = sub
+      }
     })
   }
 
@@ -126,7 +132,7 @@ export function useAsyncState<T, TArgs extends unknown[] = []>(
   })
 
   if (options.immediate) {
-    void (run as () => Promise<T>)().catch(() => undefined)
+    void (run as () => Promise<T | undefined>)()
   }
 
   return {

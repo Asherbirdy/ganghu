@@ -3,7 +3,7 @@ import { Component, inject, signal } from '@angular/core'
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms'
 import { ActivatedRoute, Router, RouterLink } from '@angular/router'
 import { useAuthApi } from '@/app/core/services/api'
-import { isRequestCancelledError, useAsyncState } from '@/app/core/helpers/use-async-state'
+import { useAsyncState } from '@/app/core/helpers/use-async-state'
 import { AuthStore } from '@/app/core/services/store/auth-store'
 import type { LoginPayload, LoginResponse } from '@/app/type/api/auth'
 
@@ -57,14 +57,7 @@ export default class Login {
     }
 
     this.errorMessage.set('')
-
-    try {
-      await this.loginReq.run(this.loginForm.getRawValue())
-    } catch (err) {
-      if (isRequestCancelledError(err)) {
-        return
-      }
-    }
+    await this.loginReq.run(this.loginForm.getRawValue())
   }
 
   private getSafeRedirectUrl(): string {

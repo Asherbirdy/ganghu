@@ -19,6 +19,6 @@ export default class YearEndMeeting {
   )
 
   protected reload(): void {
-    void this.meetingReq.run().catch(() => undefined)
+    void this.meetingReq.run()
   }
 }

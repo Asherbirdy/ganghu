@@ -19,6 +19,6 @@ export default class GangHuMeetingInfo {
   )
 
   protected reload(): void {
-    void this.meetingReq.run().catch(() => undefined)
+    void this.meetingReq.run()
   }
 }
