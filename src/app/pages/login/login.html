@@ -50,10 +50,16 @@
 
         @if (loginReq.data(); as user) {
           <div
-            class="alert alert-soft text-sm alert-success"
+            class="alert flex items-center justify-between alert-soft text-sm alert-success"
             role="status"
           >
             <span>登入成功！歡迎 {{ user.name }}（{{ user.role }}）</span>
+            <a
+              class="btn btn-primary btn-xs"
+              routerLink="/C/user"
+            >
+              查看會員資料
+            </a>
           </div>
         }
 

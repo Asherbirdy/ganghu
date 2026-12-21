@@ -1,0 +1,73 @@
+<main class="flex min-h-screen items-center justify-center bg-base-200 p-6">
+  <div class="card w-full max-w-lg border border-base-300 bg-base-100 shadow-sm">
+    <div class="card-body gap-5">
+      <div class="flex items-center justify-between">
+        <div>
+          <h1 class="card-title text-2xl">會員資料</h1>
+          <p class="mt-1 text-sm text-base-content/70">目前登入帳號資訊</p>
+        </div>
+        <button
+          class="btn btn-outline btn-sm"
+          type="button"
+          [disabled]="userReq.loading()"
+          (click)="reload()"
+        >
+          重新整理
+        </button>
+      </div>
+
+      @if (userReq.loading()) {
+        <div class="flex items-center justify-center gap-3 py-8 text-base-content/70">
+          <span class="loading loading-md loading-spinner"></span>
+          <span>載入會員資料中...</span>
+        </div>
+      } @else if (errorMessage()) {
+        <div
+          class="alert flex flex-col items-start gap-3 alert-soft text-sm alert-error"
+          role="alert"
+        >
+          <span>{{ errorMessage() }}</span>
+          <a
+            class="btn btn-primary btn-sm"
+            routerLink="/login"
+          >
+            前往登入頁
+          </a>
+        </div>
+      } @else if (currentUser(); as user) {
+        <dl class="divide-y divide-base-200 rounded-box bg-base-200/60 px-4">
+          <div class="flex items-center justify-between py-3">
+            <dt class="text-sm text-base-content/70">姓名</dt>
+            <dd class="font-medium text-base-content">{{ user.name }}</dd>
+          </div>
+          <div class="flex items-center justify-between py-3">
+            <dt class="text-sm text-base-content/70">電子郵件</dt>
+            <dd class="font-medium text-base-content">{{ user.email }}</dd>
+          </div>
+          <div class="flex items-center justify-between py-3">
+            <dt class="text-sm text-base-content/70">角色</dt>
+            <dd>
+              <span class="badge font-semibold badge-primary">{{ user.role }}</span>
+            </dd>
+          </div>
+          <div class="flex items-center justify-between gap-4 py-3">
+            <dt class="shrink-0 text-sm text-base-content/70">會員編號</dt>
+            <dd class="truncate font-mono text-xs text-base-content/80">{{ user.memberId }}</dd>
+          </div>
+          <div class="flex items-center justify-between py-3">
+            <dt class="text-sm text-base-content/70">建立時間</dt>
+            <dd class="text-sm text-base-content/80">
+              {{ user.createdAt | date: 'yyyy/MM/dd HH:mm' }}
+            </dd>
+          </div>
+          <div class="flex items-center justify-between py-3">
+            <dt class="text-sm text-base-content/70">更新時間</dt>
+            <dd class="text-sm text-base-content/80">
+              {{ user.updatedAt | date: 'yyyy/MM/dd HH:mm' }}
+            </dd>
+          </div>
+        </dl>
+      }
+    </div>
+  </div>
+</main>

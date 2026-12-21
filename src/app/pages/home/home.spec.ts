@@ -1,6 +1,6 @@
-import { TestBed } from '@angular/core/testing';
-import { ENVIRONMENT } from '@/app/core/tokens/environment';
-import { Home } from './home';
+import { TestBed } from '@angular/core/testing'
+import { ENVIRONMENT } from '@/app/core/tokens/environment'
+import Home from './home'
 
 describe('Home', () => {
   beforeEach(async () => {
@@ -14,18 +14,18 @@ describe('Home', () => {
           },
         },
       ],
-    }).compileComponents();
-  });
+    }).compileComponents()
+  })
 
   it('should create the home page', () => {
-    const fixture = TestBed.createComponent(Home);
-    expect(fixture.componentInstance).toBeTruthy();
-  });
+    const fixture = TestBed.createComponent(Home)
+    expect(fixture.componentInstance).toBeTruthy()
+  })
 
   it('should display the current ENV value', async () => {
-    const fixture = TestBed.createComponent(Home);
-    await fixture.whenStable();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.textContent).toContain('DEV');
-  });
-});
+    const fixture = TestBed.createComponent(Home)
+    await fixture.whenStable()
+    const compiled = fixture.nativeElement as HTMLElement
+    expect(compiled.textContent).toContain('DEV')
+  })
+})
