@@ -1,6 +1,6 @@
 import { Component } from '@angular/core'
 import { RouterOutlet } from '@angular/router'
-import { Header } from '@/app/layouts/components/header/header'
+import { Header } from '@/app/shared/components/common/header/header'
 
 @Component({
   selector: 'app-main-layout',
