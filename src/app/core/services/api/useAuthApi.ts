@@ -1,5 +1,5 @@
 import type { Observable } from 'rxjs'
-import { useRequest } from '@/app/core/api/request-config'
+import { useRequest } from '@/app/core/services/api/request-config'
 import type { LoginPayload, LoginResponse, RefreshTokenResponse } from '@/app/type/api/auth'
 
 export function useAuthApi() {

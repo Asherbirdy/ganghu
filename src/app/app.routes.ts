@@ -16,6 +16,10 @@ export const routes: Routes = [
     loadChildren: () => import('./pages/C/c.routes'),
   },
   {
+    path: 'H28',
+    loadChildren: () => import('./pages/H28/h28.routes'),
+  },
+  {
     path: '**',
     redirectTo: '',
   },

@@ -13,7 +13,7 @@ import {
   timeout,
 } from 'rxjs'
 import type { Observable } from 'rxjs'
-import { useAuthApi } from '@/app/core/api'
+import { useAuthApi } from '@/app/core/services/api'
 import { handleHttpErrorStatus } from '@/app/core/helpers/http-error'
 import { AuthStore } from '@/app/core/services/store/auth-store'
 import { HTTP_SKIP_ERROR_HANDLE, HTTP_TIMEOUT } from '@/app/core/tokens/http'

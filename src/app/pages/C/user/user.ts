@@ -2,7 +2,7 @@ import { DatePipe } from '@angular/common'
 import { HttpErrorResponse } from '@angular/common/http'
 import { Component, computed } from '@angular/core'
 import { RouterLink } from '@angular/router'
-import { useUserApi } from '@/app/core/api'
+import { useUserApi } from '@/app/core/services/api'
 import { useAsyncState } from '@/app/core/helpers/use-async-state'
 import type { CurrentUserResponse } from '@/app/type/api/user'
 
