@@ -8,7 +8,7 @@ export type { HttpClientProfile };
 /** 主 API 請求實例 */
 export function useRequest(): HttpRequestClient {
   return inject(HttpService).createClient({
-    url: 'https://ganghu.onrender.com',
+    url: 'http://localhost:8083',
     timeout: 10000,
     abortRepetitiveRequest: true,
     interceptors: [],
